@@ -94,14 +94,14 @@ d:/New folder/
 
 ### 1. Start the Production Server (Full-Stack)
 ```bash
-cd "d:/New folder/server"
+cd "d:/Use case project/server"
 node server.js
 ```
 Open **`http://localhost:5000`** in your browser to use the full application.
 
 ### 2. (Optional) Run Vite Frontend Dev Server with Hot Reload
 ```bash
-cd "d:/New folder/client"
+cd "d:/Use case project/client"
 npm run dev
 ```
 Open **`http://localhost:5173`** for instant live editing.
