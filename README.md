@@ -97,8 +97,9 @@ d:/New folder/
 cd "d:/Use case project/server"
 node server.js
 ```
-Open **`http://localhost:5000`** in your browser to use the full application.
+Open **`http://localhost:5000`** in your browser to use the full application. 
 
+Or else Open **`https://use-case-project-one.vercel.app/`** in your browser to use the full application.
 ### 2. (Optional) Run Vite Frontend Dev Server with Hot Reload
 ```bash
 cd "d:/Use case project/client"
