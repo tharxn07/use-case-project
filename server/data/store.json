@@ -40,7 +40,7 @@
       "_id": "doc-1787806413748",
       "createdAt": "2026-08-27T04:53:33.748Z",
       "updatedAt": "2026-08-27T04:53:33.748Z",
-      "viewsCount": 2,
+      "viewsCount": 4,
       "bookmarksCount": 0,
       "status": "published",
       "versions": [
@@ -114,7 +114,7 @@
         }
       ],
       "status": "published",
-      "viewsCount": 431,
+      "viewsCount": 433,
       "bookmarksCount": 34,
       "createdAt": "2026-01-20T10:00:00.000Z",
       "updatedAt": "2026-02-20T16:00:00.000Z"
@@ -354,7 +354,7 @@
         }
       ],
       "status": "published",
-      "viewsCount": 654,
+      "viewsCount": 656,
       "bookmarksCount": 82,
       "createdAt": "2026-01-25T11:00:00.000Z",
       "updatedAt": "2026-02-18T15:00:00.000Z"
@@ -586,7 +586,7 @@
         }
       ],
       "status": "published",
-      "viewsCount": 711,
+      "viewsCount": 712,
       "bookmarksCount": 94,
       "createdAt": "2026-01-14T08:00:00.000Z",
       "updatedAt": "2026-02-15T09:00:00.000Z"
@@ -942,10 +942,10 @@
     {
       "_id": "search-1787792294950",
       "query": "architecture security",
-      "count": 3,
-      "resultsCount": 5,
+      "count": 4,
+      "resultsCount": 3,
       "userId": "user-003",
-      "lastSearched": "2026-08-27T05:04:39.128Z"
+      "lastSearched": "2026-08-29T04:23:10.876Z"
     }
   ]
 }

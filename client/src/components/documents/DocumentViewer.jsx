@@ -63,7 +63,8 @@ export const DocumentViewer = ({ document, onDocumentUpdated }) => {
       });
       setToc(headings);
     }
-  }, [document]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [document?._id, document?.id]);
 
   if (!document) return null;
 
@@ -76,7 +77,7 @@ export const DocumentViewer = ({ document, onDocumentUpdated }) => {
   };
 
   const scrollToHeading = (id) => {
-    const element = document.getElementById(id);
+    const element = window.document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }

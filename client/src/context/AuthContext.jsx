@@ -36,11 +36,21 @@ export const AuthProvider = ({ children }) => {
           console.warn('Session check fallback:', err.message);
         }
       } else {
-        // Automatically set demo switch in background
-        quickSwitch('admin');
+        // Automatically log in as demo admin on first visit
+        try {
+          const res = await authApi.demoSwitch('admin');
+          const { token: newToken, ...userData } = res.data;
+          localStorage.setItem('ekh_token', newToken);
+          localStorage.setItem('ekh_user', JSON.stringify(userData));
+          setToken(newToken);
+          setUser(userData);
+        } catch (err) {
+          console.warn('Auto demo login failed:', err.message);
+        }
       }
     };
     initAuth();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const login = async (email, password) => {

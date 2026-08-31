@@ -17,13 +17,13 @@ import { useAuth } from '../../context/AuthContext';
 import { docsApi } from '../../api';
 
 export const SopRunner = ({ sopDetails, sopTitle, docId, onStateUpdated }) => {
-  if (!sopDetails || !sopDetails.steps || sopDetails.steps.length === 0) return null;
-
   const { isEditor } = useAuth();
   const [completedStepIds, setCompletedStepIds] = useState([]);
   const [isRollbackOpen, setIsRollbackOpen] = useState(false);
-  const [lifecycleState, setLifecycleState] = useState(sopDetails.lifecycleState || 'Active');
+  const [lifecycleState, setLifecycleState] = useState(sopDetails?.lifecycleState || 'Active');
   const [updatingState, setUpdatingState] = useState(false);
+
+  if (!sopDetails || !sopDetails.steps || sopDetails.steps.length === 0) return null;
 
   const steps = sopDetails.steps;
   const totalSteps = steps.length;
