@@ -89,20 +89,22 @@ export const Sidebar = () => {
           </div>
         ) : (
           <div className="space-y-1">
-            <NavLink
-              to="/documents/doc-001"
-              className="flex items-center gap-2 px-3 py-1.5 text-xs text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 rounded-lg truncate"
-            >
-              <Bookmark className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
-              <span className="truncate">Microservices Architecture</span>
-            </NavLink>
-            <NavLink
-              to="/documents/doc-004"
-              className="flex items-center gap-2 px-3 py-1.5 text-xs text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 rounded-lg truncate"
-            >
-              <Bookmark className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
-              <span className="truncate">SOP-019: Prod Deployment</span>
-            </NavLink>
+            {bookmarks.map((bm) => {
+              const id = typeof bm === 'string' ? bm : (bm.id || bm._id);
+              const title = typeof bm === 'string'
+                ? (bm === 'doc-001' ? 'Microservices Architecture' : bm === 'doc-004' ? 'SOP-019: Prod Deployment' : bm)
+                : (bm.title || id);
+              return (
+                <NavLink
+                  key={id}
+                  to={`/documents/${id}`}
+                  className="flex items-center gap-2 px-3 py-1.5 text-xs text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 rounded-lg truncate"
+                >
+                  <Bookmark className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />
+                  <span className="truncate">{title}</span>
+                </NavLink>
+              );
+            })}
           </div>
         )}
       </div>

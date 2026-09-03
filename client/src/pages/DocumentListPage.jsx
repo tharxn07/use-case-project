@@ -136,7 +136,7 @@ export const DocumentListPage = ({ typeFilter, title, description, icon: Icon })
                     <button
                       onClick={(e) => {
                         e.preventDefault();
-                        toggleBookmark(docId);
+                        toggleBookmark(docId, doc.title);
                       }}
                       className={`p-1.5 rounded-lg transition-colors ${
                         bookmarked

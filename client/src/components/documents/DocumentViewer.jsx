@@ -108,7 +108,7 @@ export const DocumentViewer = ({ document, onDocumentUpdated }) => {
           
           {/* Bookmark Button */}
           <button
-            onClick={() => toggleBookmark(document._id || document.id)}
+            onClick={() => toggleBookmark(document._id || document.id, document.title)}
             className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-all ${
               bookmarked
                 ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border-amber-300 dark:border-amber-800'

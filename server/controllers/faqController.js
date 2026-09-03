@@ -55,7 +55,10 @@ const createFAQ = async (req, res) => {
 // @access  Public / Authenticated
 const voteFAQ = async (req, res) => {
   try {
-    const { type } = req.body; // 'helpful' or 'notHelpful'
+    let { type } = req.body; // 'helpful', 'notHelpful', 'up', 'down'
+    if (type === 'up') type = 'helpful';
+    if (type === 'down') type = 'notHelpful';
+
     if (!['helpful', 'notHelpful'].includes(type)) {
       return res.status(400).json({ message: 'Invalid vote type. Must be "helpful" or "notHelpful"' });
     }

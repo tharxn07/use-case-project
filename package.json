@@ -1,0 +1,38 @@
+{
+  "name": "enterprise-knowledge-hub",
+  "version": "1.0.0",
+  "description": "Enterprise Knowledge & Document Management Portal with Semantic Vector Search and Granular RBAC",
+  "private": true,
+  "scripts": {
+    "start": "node server/server.js",
+    "server": "node server/server.js",
+    "client": "npm --prefix client run dev",
+    "build": "cd client && npm install && npm run build",
+    "test:api": "node server/test_api.js",
+    "verify": "node server/verify_fullstack.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mammoth": "^1.8.0",
+    "mongoose": "^8.5.2",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^1.1.1"
+  },
+  "keywords": [
+    "knowledge-base",
+    "document-management",
+    "rbac",
+    "semantic-search",
+    "rag-ai",
+    "openapi",
+    "sop"
+  ],
+  "author": "",
+  "license": "ISC"
+}

@@ -42,16 +42,23 @@ export const KnowledgeProvider = ({ children }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isCommandPaletteOpen]);
 
-  const toggleBookmark = (docId) => {
+  const toggleBookmark = (docId, docTitle = '') => {
     setBookmarks(prev => {
-      const exists = prev.includes(docId);
-      const updated = exists ? prev.filter(id => id !== docId) : [...prev, docId];
+      const existingIdx = prev.findIndex(b => (typeof b === 'string' ? b === docId : (b.id === docId || b._id === docId)));
+      let updated;
+      if (existingIdx >= 0) {
+        updated = prev.filter((_, i) => i !== existingIdx);
+      } else {
+        updated = [...prev, { id: docId, title: docTitle || docId }];
+      }
       localStorage.setItem('ekh_bookmarks', JSON.stringify(updated));
       return updated;
     });
   };
 
-  const isBookmarked = (docId) => bookmarks.includes(docId);
+  const isBookmarked = (docId) => {
+    return bookmarks.some(b => (typeof b === 'string' ? b === docId : (b.id === docId || b._id === docId)));
+  };
 
   const recordView = (doc) => {
     if (!doc) return;

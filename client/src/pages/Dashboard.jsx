@@ -235,7 +235,7 @@ export const Dashboard = ({ onOpenUploadModal }) => {
                       <button
                         onClick={(e) => {
                           e.preventDefault();
-                          toggleBookmark(docId);
+                          toggleBookmark(docId, doc.title);
                         }}
                         className={`p-1.5 rounded-lg transition-colors ${
                           bookmarked
